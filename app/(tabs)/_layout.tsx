@@ -1,35 +1,55 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { DarkTheme, ThemeProvider } from '@react-navigation/native';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import 'react-native-reanimated';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+// ── Palette ──────────────────────────────────────────────
+const BURGUNDY   = '#4A0E17';
+const CRIMSON    = '#2A080C';
+const GOLD       = '#D4AF37';
+const WHITE      = '#FFFFFF';
 
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+const BurgundyTheme = {
+  ...DarkTheme,
+  colors: {
+    ...DarkTheme.colors,
+    background:   BURGUNDY,
+    card:         CRIMSON,
+    text:         WHITE,
+    border:       '#4A0E17',
+    primary:      GOLD,
+    notification: GOLD,
+  },
+};
 
+export const unstable_settings = {
+  anchor: '(tabs)',
+};
+
+export default function RootLayout() {
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+    <ThemeProvider value={BurgundyTheme}>
+      <Stack
+        screenOptions={{
+          headerShown:         false,   // ← tanggal ang lahat ng header globally
+          contentStyle:        { backgroundColor: BURGUNDY },
         }}
-      />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
-      />
-    </Tabs>
+      >
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen
+          name="modal"
+          options={{
+            headerShown:    true,       // modal lang may header
+            presentation:   'modal',
+            title:          'MODAL',
+            headerStyle:    { backgroundColor: CRIMSON },
+            headerTintColor: GOLD,
+            headerTitleStyle: { color: WHITE, fontWeight: '800' },
+            headerShadowVisible: false,
+          }}
+        />
+      </Stack>
+      <StatusBar style="light" />
+    </ThemeProvider>
   );
 }
